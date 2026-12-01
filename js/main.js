@@ -337,16 +337,20 @@
   });
 
   if (finePointer) {
-    let px = innerWidth / 2, py = innerHeight / 2, tx = px, ty = py;
-    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY - 150; });
+    // the preview trails the pointer only while it is showing, and stops the loop once it has caught up
+    let px = innerWidth / 2, py = innerHeight / 2, tx = px, ty = py, running = false;
     const follow = () => {
-      px += (tx - px) * 0.16;
-      py += (ty - py) * 0.16;
+      px += (tx - px) * 0.2;
+      py += (ty - py) * 0.2;
       preview.style.left = `${px}px`;
       preview.style.top = `${py}px`;
-      requestAnimationFrame(follow);
+      running = preview.classList.contains('is-on') && (Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5);
+      if (running) requestAnimationFrame(follow);
     };
-    follow();
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY - 150;
+      if (!running && preview.classList.contains('is-on')) { running = true; requestAnimationFrame(follow); }
+    }, { passive: true });
   }
 
   /* ---------- background loops are ambient only: no menu, no picture-in-picture ---------- */
@@ -365,111 +369,7 @@
     ctx.drawImage(src, (W - w) / 2, (H - h) / 2, w, h);
   }
 
-  /* Hero: the showreel, dithered, with a giant pixel eye that follows the pointer. */
-  try { (function hero() {
-    const canvas = document.getElementById('heroDither');
-    const video = document.getElementById('heroSource');
-    const ctx = canvas.getContext('2d');
-    const off = document.createElement('canvas');
-    const octx = off.getContext('2d', { willReadFrequently: true });
-    let W = 0, H = 0, out = null;
-    let mx = 0.5, my = 0.5, ex = 0.5, ey = 0.5;
-    let blinkT = -1, nextBlink = performance.now() + 2500;
-    let visible = true;
-
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      const rw = r.width || innerWidth || 1280, rh = r.height || innerHeight || 720;
-      W = Math.max(160, Math.round(rw / (rw < 700 ? 3.2 : 4.4)));
-      H = Math.max(90, Math.min(1200, Math.round(W * rh / rw)));
-      canvas.width = off.width = W;
-      canvas.height = off.height = H;
-      out = ctx.createImageData(W, H);
-    };
-    resize();
-    addEventListener('resize', resize);
-    addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; });
-    new IntersectionObserver(es => es.forEach(e => {
-      visible = e.isIntersecting;
-      if (visible && !reduce) video.play().catch(() => {}); else video.pause();
-    })).observe(canvas);
-
-    const render = now => {
-      const portrait = W < H * 1.1;
-      const cx = W * (portrait ? 0.5 : 0.66), cy = H * (portrait ? 0.34 : 0.42);
-      const ew = W * (portrait ? 0.42 : 0.25), eh = ew * 0.55;
-      if (!finePointer && !reduce) { mx = 0.5 + Math.sin(now / 1700) * 0.35; my = 0.45 + Math.sin(now / 2300) * 0.2; }
-      ex += (mx - ex) * 0.08;
-      ey += (my - ey) * 0.08;
-
-      // blink
-      let open = 1;
-      if (!reduce) {
-        if (now > nextBlink && blinkT < 0) blinkT = now;
-        if (blinkT >= 0) {
-          const t = (now - blinkT) / 220;
-          open = t < 1 ? Math.abs(1 - 2 * t) : 1;
-          if (t >= 1) { blinkT = -1; nextBlink = now + 2200 + Math.random() * 3800; }
-        }
-      }
-
-      // source luminance
-      let src = null;
-      if (video.readyState >= 2) {
-        coverDraw(octx, video, video.videoWidth, video.videoHeight, W, H);
-        src = octx.getImageData(0, 0, W, H).data;
-      }
-      const ix = cx + (ex - 0.5) * ew * 0.9, iy = cy + (ey - 0.5) * eh * 0.9;
-      const ir = eh * 0.62, pr = ir * 0.42;
-      const d = out.data;
-      for (let y = 0; y < H; y++) {
-        for (let x = 0; x < W; x++) {
-          const i = y * W + x;
-          let L;
-          if (src) {
-            const k = i * 4;
-            L = (0.2126 * src[k] + 0.7152 * src[k + 1] + 0.0722 * src[k + 2]) / 255;
-            L = Math.min(1, Math.max(0, (L - 0.08) * 1.25)) * 0.78;
-          } else {
-            L = 0.18 + 0.12 * Math.sin(x * 0.05 + now / 900) * Math.cos(y * 0.07 - now / 1300);
-          }
-          let col = INK;
-          const dx = (x - cx) / ew, dy = (y - cy) / eh;
-          const lid = (1 - dx * dx) * open;
-          if (lid > 0) {
-            const edge = Math.abs(dy) - lid;
-            if (edge < 0) {
-              const rx = x - ix, ry = y - iy, r = Math.sqrt(rx * rx + ry * ry);
-              if (r < pr) L = 0.02;
-              else if (r < ir) { L = 0.36 + 0.22 * Math.sin(r * 0.9 + Math.atan2(ry, rx) * 6) + (src ? L * 0.2 : 0); col = RED; }
-              else L = 0.9 - L * 0.25;
-              const hx = x - (ix - pr * 0.9), hy = y - (iy - pr * 0.9);
-              if (hx * hx + hy * hy < pr * pr * 0.18) { L = 1; col = INK; }
-            }
-            if (Math.abs(edge) < 0.07) L = 0.0;
-          }
-          const on = L > BAYER[(y & 7) * 8 + (x & 7)];
-          const c = on ? col : VOID;
-          const o = i * 4;
-          d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
-        }
-      }
-      ctx.putImageData(out, 0, 0);
-    };
-
-    let last = 0;
-    const loop = now => {
-      if (visible && now - last > 33) { render(now); last = now; }
-      if (!reduce) requestAnimationFrame(loop);
-    };
-    if (reduce) {
-      video.pause();
-      video.addEventListener('loadeddata', () => render(performance.now()), { once: true });
-      render(performance.now());
-    } else {
-      requestAnimationFrame(loop);
-    }
-  })(); } catch (err) { console.warn('hero dither disabled:', err); }
+  /* Hero: a pre-rendered dithered still (media/reel/hero-eye*.png), no per-frame work. */
 
   /* "What we make": a still from The Elder's Saga, dithered once. */
   (function makeBg() {
@@ -551,27 +451,7 @@
     g.addEventListener('click', e => { if (moved > 6) e.preventDefault(); }, true);
   })();
 
-  /* Giant band: drifts on its own, speeds up and leans with scroll velocity */
-  (function band() {
-    const track = document.getElementById('bandTrack');
-    if (!track || reduce) return;
-    let x = 0, lastY = scrollY, vel = 0, visible = false;
-    new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; })).observe(track);
-    const loop = () => {
-      const dy = scrollY - lastY;
-      lastY = scrollY;
-      vel += (dy - vel) * 0.12;
-      if (visible) {
-        x -= 1.1 + Math.abs(vel) * 0.35;
-        const third = track.scrollWidth / 3;
-        if (-x > third) x += third;
-        const skew = Math.max(-14, Math.min(14, vel * 0.35));
-        track.style.transform = `translate3d(${x}px, 0, 0) skewX(${-skew}deg)`;
-      }
-      requestAnimationFrame(loop);
-    };
-    loop();
-  })();
+  /* Giant band: a plain CSS animation (see .band__track in style.css). */
 
   /* Stats count up when they come into view */
   (function stats() {

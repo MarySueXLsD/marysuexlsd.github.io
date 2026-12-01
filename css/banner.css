@@ -158,3 +158,10 @@
 .tb__c [data-clock], .tb__c [data-counter] { color: var(--tb-accent); font-variant-numeric: tabular-nums; }
 .tb--bodycam .tb__c--tl, .tb--studio .tb__c--tl { animation: none; }
 .tb__c--tl::first-letter { color: var(--tb-accent); }
+
+/* light: banners hold one still picture; only the tapes and the REC dot move */
+.tb-sprk, .tb-track, .tb-vhs-glow, .tb-stars, .tb-embers, .tb-clap, .tb__mosaic, .tb__slides img, .tb-stamp { animation: none !important; }
+.tb__slides img:first-child { opacity: 1; }
+.tb-track { display: none; }
+.tb__media { filter: none !important; }
+.tb__c, .tb__c b, .tb--code .page-tag::after { animation: none !important; }

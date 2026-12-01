@@ -37,8 +37,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Sometype+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Sometype+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Sometype+Mono:wght@400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=20">
-  <link rel="stylesheet" href="/css/banner.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=23">
+  <link rel="stylesheet" href="/css/banner.css?v=8">
   <link rel="stylesheet" href="/css/lang.css?v=3">
 </head>
 <body>
@@ -54,7 +54,6 @@
     </div>
   </div>
 
-  <div class="grain" aria-hidden="true"></div>
 
   <!-- Header -->
   <header class="header">
@@ -117,8 +116,7 @@
   <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero" data-nav="ES HAT DICH ZUERST GEFUNDEN">
-      <canvas class="hero__dither" id="heroDither" aria-hidden="true"></canvas>
-      <video id="heroSource" src="/media/reel/fog.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true"></video>
+      <picture class="hero__dither" aria-hidden="true"><source media="(max-aspect-ratio: 11/10)" srcset="/media/reel/hero-eye-tall.png"><img src="/media/reel/hero-eye.png" alt="" width="327" height="204" decoding="async"></picture>
 
       <div class="hero__content wrap">
         <span class="label">[ WIR SIND LOOSY TALE STUDIO ]</span>
@@ -142,7 +140,7 @@
     <!-- ABOUT -->
     <section class="about wrap" id="about" data-nav="DIESE PERSON IST SCHULD">
       <div class="about__collage">
-        <video class="about__a" data-lazy="/media/games/elders-saga/eye.mp4" muted loop playsinline></video>
+        <img class="about__a" src="/media/games/elders-saga/eye.webp" alt="" loading="lazy" decoding="async">
         <img class="about__b" src="/media/games/weight-of-the-crown/astrologer_meribald.webp" alt="Der Astrologe Meribald, eine Figur aus The Weight of the Crown" loading="lazy">
       </div>
       <div class="about__text">
@@ -181,10 +179,10 @@
             <span class="row__tags"><i>BODYCAM-FPS</i><i>FAHRZEUGE</i><i>UNREAL 5</i><i class="hot">NEU</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/bodycam/yard-golden.webp" alt="" loading="lazy">
-              <img src="/media/games/bodycam/factory-sedan.webp" alt="" loading="lazy">
-              <img src="/media/games/bodycam/truck.webp" alt="" loading="lazy">
-              <img src="/media/games/bodycam/rooftop.webp" alt="" loading="lazy">
+              <img src="/media/games/bodycam/rooftop.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/yard-golden.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/factory-sedan.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/truck.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -213,10 +211,10 @@
             <span class="row__tags"><i>ACTION</i><i>STUNT-SHOOTER</i><i>UNREAL 5.8</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <video data-lazy="/media/games/five-picture-deal/ad-1-parkour.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/five-picture-deal/ad-2-gunplay.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/five-picture-deal/ad-3-retake.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/five-picture-deal/ad-4-three-movies.mp4" muted loop playsinline></video>
+              <img src="/media/games/five-picture-deal/screens/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -246,10 +244,10 @@
             <span class="row__tags"><i>HORROR</i><i>PUZZLE</i><i>UNREAL 5.8</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <video data-lazy="/media/games/rewind/clip-tunnel.mp4" muted loop playsinline></video>
-              <img src="/media/games/rewind/reveal.webp" alt="" loading="lazy">
-              <video data-lazy="/media/games/rewind/clip-lineman.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/rewind/clip-flashlight.mp4" muted loop playsinline></video>
+              <img src="/media/games/rewind/screens/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -279,10 +277,10 @@
             <span class="row__tags"><i>MICROGAMES</i><i>PIXEL-ART</i><i>BROWSER</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <video data-lazy="/media/games/hyperdash/cover.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/hyperdash/banner.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/hyperdash/tall.mp4" muted loop playsinline></video>
-              <img src="/media/games/hyperdash/poster.jpg" alt="" loading="lazy">
+              <img src="/media/games/hyperdash/screens/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -312,10 +310,10 @@
             <span class="row__tags"><i>SCHREIBTISCH-SIM</i><i>DOKUMENTE</i><i>BROWSER</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <video data-lazy="/media/games/am-i-approved/cover.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/am-i-approved/gameplay.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/am-i-approved/banner.mp4" muted loop playsinline></video>
-              <img src="/media/games/am-i-approved/poster.jpg" alt="" loading="lazy">
+              <img src="/media/games/am-i-approved/screens/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -345,10 +343,10 @@
             <span class="row__tags"><i>ENTSCHEIDUNGEN</i><i>VISUAL NOVEL</i><i>DASLANG</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <video data-lazy="/media/games/weight-of-the-crown/cover.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/weight-of-the-crown/gameplay.mp4" muted loop playsinline></video>
-              <img src="/media/games/weight-of-the-crown/baroness_yvette_crow.webp" alt="" loading="lazy">
-              <img src="/media/games/weight-of-the-crown/bishop_yarmak.webp" alt="" loading="lazy">
+              <img src="/media/games/weight-of-the-crown/screens/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -378,10 +376,10 @@
             <span class="row__tags"><i>TAKTIK</i><i>ISOMETRISCH</i><i>RUST</i><i class="hot">IN ENTWICKLUNG</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <video data-lazy="/media/games/elders-saga/clip-battle.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/elders-saga/eye.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/elders-saga/clip-stand.mp4" muted loop playsinline></video>
-              <video data-lazy="/media/games/elders-saga/clip-eyes.mp4" muted loop playsinline></video>
+              <img src="/media/games/elders-saga/screens/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -411,10 +409,10 @@
             <span class="row__tags"><i>HORDEN-SURVIVAL</i><i>SLASHER</i><i>DASLANG</i><i class="hot">DEMO V0.5</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/kill-em-all/preview_woods.webp" alt="" loading="lazy">
-              <img src="/media/games/kill-em-all/preview_frost.webp" alt="" loading="lazy">
-              <img src="/media/games/kill-em-all/preview_hell.webp" alt="" loading="lazy">
-              <img src="/media/games/kill-em-all/barbarians_crossing.webp" alt="" loading="lazy">
+              <img src="/media/games/kill-em-all/preview_woods.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/preview_swamp.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/preview_frost.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/preview_citadel.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -472,7 +470,7 @@
           <div class="make__chips label"><span>[ SPIELE ↗ ]</span><span>[ CODE ↗ ]</span><span>[ TOOLS ↗ ]</span></div>
           <p class="make__copy" data-reveal>Wir entwerfen die Regeln, schreiben den Code, zeichnen, was wir können, und schneiden unsere Trailer selbst. Wenn es die Engine oder das Tool, das wir brauchen, nicht gibt, schreiben wir es.</p>
           <a class="corner__card make__call" href="https://marysue.itch.io/" target="_blank" rel="noopener">
-            <video class="corner__thumb" data-lazy="/media/games/am-i-approved/cover.mp4" muted loop playsinline></video>
+            <img class="corner__thumb" src="/media/games/am-i-approved/screens/04.webp" alt="" loading="lazy" decoding="async">
             <span class="label">TL;DR: WIR MACHEN SPIELE. SPIEL EINS ↗</span>
           </a>
         </div>
@@ -523,37 +521,37 @@
       </div>
       <div class="cards">
         <a class="card" href="/de/tools/marys-game-engine/">
-          <video data-lazy="/media/tools/marys-engine.mp4" muted loop playsinline></video>
+          <img src="/media/tools/marys-game-engine/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>C# · MONOGAME</span><span>★ 12</span></span>
           <strong>MaryS Game Engine</strong>
           <span class="card__text">Eine modulare 2D-Engine für Rundenspiele, mit Drag-and-drop-Editor und KI-Assistent.</span>
         </a>
         <a class="card" href="/de/tools/sensepad/">
-          <video data-lazy="/media/tools/sensepad.mp4" muted loop playsinline></video>
+          <img src="/media/tools/sensepad/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>RUST</span><span>★ 5</span></span>
           <strong>SensePad</strong>
           <span class="card__text">Macht aus einem DualSense-Controller einen Drumcomputer: Pads, Looper und DJ-Effekte.</span>
         </a>
         <a class="card" href="/de/tools/silent-hill-2-coop-mod/">
-          <video data-lazy="/media/tools/sh2-coop.mp4" muted loop playsinline></video>
+          <img src="/media/tools/silent-hill-2-coop-mod/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>LUA · MOD</span><span>★ 5</span></span>
           <strong>Silent Hill 2 Co-op Mod</strong>
           <span class="card__text">Ein experimenteller Koop-Mod für zwei Spieler samt Launcher für Silent Hill 2 (2024). Inoffizielles Fanprojekt.</span>
         </a>
         <a class="card" href="/de/tools/maris-local-ai/">
-          <video data-lazy="/media/tools/maris-loop.mp4" muted loop playsinline></video>
+          <img src="/media/tools/maris-local-ai/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>TYPESCRIPT</span><span>★ 4</span></span>
           <strong>Maris Local AI</strong>
           <span class="card__text">Ein privater KI-Assistent, der komplett auf deinem PC läuft: Chat, Coding-Agent, Gedächtnis sowie lokale Bild- und Videogenerierung.</span>
         </a>
         <a class="card" href="/de/tools/travelling-kingdom/">
-          <video data-lazy="/media/tools/travelling-kingdom.mp4" muted loop playsinline></video>
+          <img src="/media/tools/travelling-kingdom/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>JAVASCRIPT</span><span>★ 4</span></span>
           <strong>Travelling Kingdom</strong>
           <span class="card__text">Ein Reisebegleiter für die Seitenleiste von VS Code und Cursor. Zieh die Straße entlang und heuer Gefährten an, während du arbeitest.</span>
         </a>
         <a class="card" href="/de/tools/brackets/">
-          <video data-lazy="/media/tools/brackets.mp4" muted loop playsinline></video>
+          <img src="/media/tools/brackets/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>TYPESCRIPT</span><span>NEU</span></span>
           <strong>Brackets</strong>
           <span class="card__text">Ein Twitch-Chatbot, der deinen Zuschauern in deinem eigenen Stil antwortet, während du spielst.</span>
@@ -606,7 +604,6 @@
       <a href="/de/games/">Alle Spiele</a><a href="/de/games/badge-and-blood/">Badge &amp; Blood</a><a href="/de/games/five-picture-deal/">Five-Picture Deal</a><a href="/de/games/rewind/">Rewind</a><a href="/de/games/hyperdash/">HYPERDASH</a><a href="/de/games/am-i-approved/">Am I Approved?</a><a href="/de/games/weight-of-the-crown/">The Weight of the Crown</a><a href="/de/games/elders-saga/">The Elder’s Saga</a><a href="/de/games/kill-em-all/">Kill’em All.io</a><a href="/de/tools/">Tools</a><a href="/de/blog/">Blog</a><a href="/de/about/">Über</a>
     </nav>
     <div class="footer__mark" aria-hidden="true">
-      <video data-lazy="/media/reel/the-eye.mp4" muted loop playsinline disablepictureinpicture></video>
       <div class="footer__mark-text">Loosy Tale</div>
     </div>
     <div class="footer__bar wrap label">
@@ -648,7 +645,6 @@
 
   <script>window.LT_I18N={"[ TAP A GAME FOR ITS TRAILER ]": "[ SPIEL ANTIPPEN FÜR DEN TRAILER ]", "Tell us how to reply: an email or a Telegram @username.": "Sag uns, wie wir antworten können: per E-Mail oder Telegram-@Nutzername.", "Write a little more: at least 5 characters.": "Schreib ein bisschen mehr: mindestens 5 Zeichen.", "Sending…": "Wird gesendet…", "Sent. Thank you! MarySue will get back to you.": "Gesendet. Danke! MarySue meldet sich bei dir.", "Something went wrong. Please try again.": "Da ist was schiefgelaufen. Bitte versuch es noch mal.", "Could not reach the server. Check your connection and try again.": "Server nicht erreichbar. Prüf deine Verbindung und versuch es noch mal.", "Your message is copied.": "Deine Nachricht ist kopiert.", "Open Telegram": "Öffne Telegram", "and paste it to @marysue.": "und füg sie bei @marysue ein."}</script>
   <script src="/js/what-data.de.js"></script>
-  <script src="/js/main.js?v=10"></script>
-  <script async src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" onload="window.__ltLenis && window.__ltLenis()"></script>
+  <script src="/js/main.js?v=12"></script>
 </body>
 </html>
