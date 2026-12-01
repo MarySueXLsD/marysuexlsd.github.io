@@ -324,15 +324,20 @@
     });
 
     if (finePointer) {
+      // the preview starts only when the pointer rests on a row, not on every row it sweeps across
+      let wait = 0;
       head.addEventListener('mouseenter', () => {
         if (row.classList.contains('is-open')) return;
         const src = row.dataset.preview;
         if (!src) return;
-        if (!previewVid.src.endsWith(src)) previewVid.src = src;
-        if (!reduce) previewVid.play().catch(() => {});
-        preview.classList.add('is-on');
+        clearTimeout(wait);
+        wait = setTimeout(() => {
+          if (!previewVid.src.endsWith(src)) previewVid.src = src;
+          if (!reduce) previewVid.play().catch(() => {});
+          preview.classList.add('is-on');
+        }, 140);
       });
-      head.addEventListener('mouseleave', hidePreview);
+      head.addEventListener('mouseleave', () => { clearTimeout(wait); hidePreview(); });
     }
   });
 
@@ -369,7 +374,149 @@
     ctx.drawImage(src, (W - w) / 2, (H - h) / 2, w, h);
   }
 
-  /* Hero: a pre-rendered dithered still (media/reel/hero-eye*.png), no per-frame work. */
+  /* Hero eye. The dithered still paints at once; this small canvas then redraws only the eye's rectangle,
+     and only while the pointer moves or the eye blinks. Nothing runs when it is idle or scrolled away. */
+  (function heroEye() {
+    const canvas = document.getElementById('heroEye');
+    if (!canvas || reduce) return;
+    const ctx = canvas.getContext('2d');
+    const fog = new Image();
+    let W = 0, H = 0, lum = null, out = null, base = null, irisMask = null, irisOff = false;
+    let cx = 0, cy = 0, ew = 0, eh = 0, bx0 = 0, by0 = 0, bx1 = 0, by1 = 0;
+    let mx = 0.5, my = 0.5, ex = 0.5, ey = 0.5, blinkT = -1, visible = true, raf = 0, last = 0, ready = false;
+
+    const paint = (open, x0, y0, x1, y1, noIris) => {
+      const ix = cx + (ex - 0.5) * ew * 0.9, iy = cy + (ey - 0.5) * eh * 0.9;
+      const ir = eh * 0.62, pr = ir * 0.42, d = out.data;
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          const i = y * W + x;
+          let L = lum[i], col = INK;
+          const dx = (x - cx) / ew, dy = (y - cy) / eh;
+          const lid = (1 - dx * dx) * open;
+          if (lid > 0) {
+            const edge = Math.abs(dy) - lid;
+            if (edge < 0) {
+              const rx = x - ix, ry = y - iy, r = noIris ? 1e9 : Math.sqrt(rx * rx + ry * ry);
+              if (r < pr) L = 0.02;
+              else if (r < ir) { L = 0.36 + 0.22 * Math.sin(r * 0.9 + Math.atan2(ry, rx) * 6) + L * 0.2; col = RED; }
+              else L = 0.9 - L * 0.25;
+              const hx = x - (ix - pr * 0.9), hy = y - (iy - pr * 0.9);
+              if (!noIris && hx * hx + hy * hy < pr * pr * 0.18) { L = 1; col = INK; }
+            }
+            if (Math.abs(edge) < 0.07) L = 0.0;
+          }
+          const c = L > BAYER[(y & 7) * 8 + (x & 7)] ? col : VOID;
+          const o = i * 4;
+          d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+        }
+      }
+    };
+
+    const setup = () => {
+      const r = canvas.getBoundingClientRect();
+      const rw = r.width || innerWidth || 1280, rh = r.height || innerHeight || 720;
+      W = Math.max(160, Math.round(rw / (rw < 700 ? 3.2 : 4.4)));
+      H = Math.max(90, Math.min(1200, Math.round(W * rh / rw)));
+      canvas.width = W; canvas.height = H;
+      const off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      coverDraw(octx, fog, fog.naturalWidth, fog.naturalHeight, W, H);
+      const src = octx.getImageData(0, 0, W, H).data;
+      lum = new Float32Array(W * H);
+      for (let i = 0; i < W * H; i++) lum[i] = Math.min(1, Math.max(0, (src[i * 4] / 255 - 0.08) * 1.25)) * 0.78;
+      const portrait = W < H * 1.1;
+      cx = W * (portrait ? 0.5 : 0.66); cy = H * (portrait ? 0.34 : 0.42);
+      ew = W * (portrait ? 0.42 : 0.25); eh = ew * 0.55;
+      bx0 = Math.max(0, Math.floor(cx - ew - 1)); bx1 = Math.min(W, Math.ceil(cx + ew + 1));
+      by0 = Math.max(0, Math.floor(cy - eh - 1)); by1 = Math.min(H, Math.ceil(cy + eh + 1));
+      out = ctx.createImageData(W, H);
+      ex = ey = 0.5; irisOff = true;
+      paint(1, 0, 0, W, H, true);          // the eye without its iris: kept as the base
+      base = new Uint8ClampedArray(out.data);
+      irisMask = new Uint8Array(W * H);
+      for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) {
+        const dx = (x - cx) / ew, dy = (y - cy) / eh;
+        if (Math.abs(dy) - (1 - dx * dx) < -0.07) irisMask[y * W + x] = 1;
+      }
+      irisOff = false; prev = null;
+      drawIris();
+      ctx.putImageData(out, 0, 0);
+      canvas.classList.add('is-on');
+      ready = true;
+    };
+
+    // restore the base under the old iris square, draw the iris in its new square: about 3,000 pixels a step
+    let prev = null;
+    const restore = (x0, y0, x1, y1) => {
+      const d = out.data;
+      for (let y = y0; y < y1; y++) { const a = (y * W + x0) * 4, b = (y * W + x1) * 4; d.set(base.subarray(a, b), a); }
+    };
+    const drawIris = () => {
+      const ix = cx + (ex - 0.5) * ew * 0.9, iy = cy + (ey - 0.5) * eh * 0.9;
+      const ir = eh * 0.62, pr = ir * 0.42, d = out.data;
+      const x0 = Math.max(0, Math.floor(ix - ir - 1)), x1 = Math.min(W, Math.ceil(ix + ir + 1));
+      const y0 = Math.max(0, Math.floor(iy - ir - 1)), y1 = Math.min(H, Math.ceil(iy + ir + 1));
+      let rx0 = x0, ry0 = y0, rx1 = x1, ry1 = y1;
+      if (prev) { restore(prev[0], prev[1], prev[2], prev[3]); rx0 = Math.min(rx0, prev[0]); ry0 = Math.min(ry0, prev[1]); rx1 = Math.max(rx1, prev[2]); ry1 = Math.max(ry1, prev[3]); }
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          const i = y * W + x;
+          if (!irisMask[i]) continue;
+          const rx = x - ix, ry = y - iy, r = Math.sqrt(rx * rx + ry * ry);
+          if (r >= ir) continue;
+          let L, col = RED;
+          if (r < pr) { L = 0.02; col = INK; }
+          else L = 0.36 + 0.22 * Math.sin(r * 0.9 + Math.atan2(ry, rx) * 6) + lum[i] * 0.2;
+          const hx = x - (ix - pr * 0.9), hy = y - (iy - pr * 0.9);
+          if (hx * hx + hy * hy < pr * pr * 0.18) { L = 1; col = INK; }
+          const c = L > BAYER[(y & 7) * 8 + (x & 7)] ? col : VOID;
+          const o = i * 4;
+          d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2];
+        }
+      }
+      prev = [x0, y0, x1, y1];
+      return [rx0, ry0, rx1 - rx0, ry1 - ry0];
+    };
+
+    const frame = now => {
+      raf = 0;
+      if (!ready || !visible) return;
+      if (now - last < 30) { raf = requestAnimationFrame(frame); return; }   // about 30 redraws a second at most
+      last = now;
+      ex += (mx - ex) * 0.16;
+      ey += (my - ey) * 0.16;
+      let open = 1;
+      if (blinkT >= 0) {
+        const t = (now - blinkT) / 220;
+        open = t < 1 ? Math.abs(1 - 2 * t) : 1;
+        if (t >= 1) blinkT = -1;
+      }
+      if (blinkT >= 0 || open < 1) {
+        paint(open, bx0, by0, bx1, by1);
+        ctx.putImageData(out, 0, 0, bx0, by0, bx1 - bx0, by1 - by0);
+        prev = null;
+      } else {
+        if (!prev) restore(bx0, by0, bx1, by1);       // first step after a blink: the clean base first
+        const r = prev ? drawIris() : (drawIris(), [bx0, by0, bx1 - bx0, by1 - by0]);
+        ctx.putImageData(out, 0, 0, r[0], r[1], r[2], r[3]);
+      }
+      if (Math.abs(mx - ex) > 0.002 || Math.abs(my - ey) > 0.002 || blinkT >= 0) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf && ready && visible) raf = requestAnimationFrame(frame); };
+
+    if (finePointer) addEventListener('pointermove', e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; kick(); }, { passive: true });
+    const blink = () => {
+      if (visible && ready && document.visibilityState === 'visible') { blinkT = performance.now(); kick(); }
+      setTimeout(blink, 2200 + Math.random() * 3800);
+    };
+    new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) kick(); })).observe(canvas);
+    let rt;
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (fog.complete) setup(); }, 250); });
+    fog.onload = () => { setup(); setTimeout(blink, 2500); };
+    fog.src = '/media/reel/fog-still.jpg';
+  })();
 
   /* "What we make": a still from The Elder's Saga, dithered once. */
   (function makeBg() {

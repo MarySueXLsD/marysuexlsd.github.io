@@ -37,7 +37,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Sometype+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Sometype+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Sometype+Mono:wght@400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=23">
+  <link rel="stylesheet" href="/css/style.css?v=24">
   <link rel="stylesheet" href="/css/banner.css?v=8">
   <link rel="stylesheet" href="/css/lang.css?v=3">
 </head>
@@ -117,6 +117,7 @@
     <!-- HERO -->
     <section class="hero" data-nav="ВОНО ЗНАЙШЛО ВАС ПЕРШИМ">
       <picture class="hero__dither" aria-hidden="true"><source media="(max-aspect-ratio: 11/10)" srcset="/media/reel/hero-eye-tall.png"><img src="/media/reel/hero-eye.png" alt="" width="327" height="204" decoding="async"></picture>
+      <canvas class="hero__eye" id="heroEye" aria-hidden="true"></canvas>
 
       <div class="hero__content wrap">
         <span class="label">[ МИ LOOSY TALE STUDIO ]</span>
@@ -173,16 +174,16 @@
 
       <ol class="rows" id="rows">
         <!-- Badge & Blood -->
-        <li class="row" id="game-badge-and-blood" data-preview="/media/games/bodycam/preview.mp4">
+        <li class="row" id="game-badge-and-blood" data-preview="/media/games/bodycam/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false" data-cursor="ВІДКРИТИ">
             <span class="row__name">Badge &amp; Blood</span>
             <span class="row__tags"><i>FPS З БОДІКАМЕРИ</i><i>ТРАНСПОРТ</i><i>UNREAL 5</i><i class="hot">НОВИНКА</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/bodycam/rooftop.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/bodycam/yard-golden.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/bodycam/factory-sedan.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/bodycam/truck.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/t/rooftop.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/t/yard-golden.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/t/factory-sedan.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/bodycam/t/truck.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -197,7 +198,7 @@
                   <div><dt>РЕЖИМИ</dt><dd>ВІЛЬНИЙ РЕЖИМ · КОМАНДНИЙ БІЙ · ДУЕЛЬ 1 НА 1</dd></div>
                   <div><dt>МАПИ</dt><dd>ЗАРОСЛИЙ ЗАВОД · 2 МАЙДАНЧИКИ · ТЕСТОВА ТРАСА</dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/bodycam/rooftop.webp" alt="Золота година над дахами заводу" loading="lazy"><figcaption class="label">Золота година над дахами заводу</figcaption></figure><figure><img src="/media/games/bodycam/yard-golden.webp" alt="Container Yard 2 з даху блока" loading="lazy"><figcaption class="label">Container Yard 2 з даху блока</figcaption></figure><figure><img src="/media/games/bodycam/factory-sedan.webp" alt="Седан із простреленим вікном на заводській вулиці" loading="lazy"><figcaption class="label">Седан із простреленим вікном на заводській вулиці</figcaption></figure><figure><img src="/media/games/bodycam/truck.webp" alt="Залазимо в далекобійну вантажівку Fastliner" loading="lazy"><figcaption class="label">Залазимо в далекобійну вантажівку Fastliner</figcaption></figure><figure><img src="/media/games/bodycam/police.webp" alt="Погоня за поліційною машиною через майданчик" loading="lazy"><figcaption class="label">Погоня за поліційною машиною через майданчик</figcaption></figure><figure><img src="/media/games/bodycam/scope.webp" alt="Скін Fluro Splash і зум, що збільшує тільки в лінзі прицілу" loading="lazy"><figcaption class="label">Скін Fluro Splash і зум, що збільшує тільки в лінзі прицілу</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/bodycam/t/rooftop.webp" alt="Золота година над дахами заводу" loading="lazy"><figcaption class="label">Золота година над дахами заводу</figcaption></figure><figure><img src="/media/games/bodycam/t/yard-golden.webp" alt="Container Yard 2 з даху блока" loading="lazy"><figcaption class="label">Container Yard 2 з даху блока</figcaption></figure><figure><img src="/media/games/bodycam/t/factory-sedan.webp" alt="Седан із простреленим вікном на заводській вулиці" loading="lazy"><figcaption class="label">Седан із простреленим вікном на заводській вулиці</figcaption></figure><figure><img src="/media/games/bodycam/t/truck.webp" alt="Залазимо в далекобійну вантажівку Fastliner" loading="lazy"><figcaption class="label">Залазимо в далекобійну вантажівку Fastliner</figcaption></figure><figure><img src="/media/games/bodycam/t/police.webp" alt="Погоня за поліційною машиною через майданчик" loading="lazy"><figcaption class="label">Погоня за поліційною машиною через майданчик</figcaption></figure><figure><img src="/media/games/bodycam/t/scope.webp" alt="Скін Fluro Splash і зум, що збільшує тільки в лінзі прицілу" loading="lazy"><figcaption class="label">Скін Fluro Splash і зум, що збільшує тільки в лінзі прицілу</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/badge-and-blood/">Сторінка гри →</a>
               </div>
             </div>
@@ -205,16 +206,16 @@
         </li>
 
         <!-- Five-Picture Deal -->
-        <li class="row" id="game-five-picture-deal" data-preview="/media/games/five-picture-deal/loop.mp4">
+        <li class="row" id="game-five-picture-deal" data-preview="/media/games/five-picture-deal/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">Five-Picture Deal</span>
             <span class="row__tags"><i>ЕКШН</i><i>ТРЮКОВИЙ ШУТЕР</i><i>UNREAL 5.8</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/five-picture-deal/screens/01.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/five-picture-deal/screens/02.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/five-picture-deal/screens/03.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/five-picture-deal/screens/04.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/t/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/t/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/t/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/five-picture-deal/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -229,7 +230,7 @@
                   <div><dt>ДЖЕМ</dt><dd>2026 EPIC AI MEGAJAM</dd></div>
                   <div><dt>ЗНІМАЛЬНА ГРУПА</dt><dd>MARYSUE &amp; KOSHHH</dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/five-picture-deal/screens/01.webp" alt="Головне меню в павільйоні 5" loading="lazy"><figcaption class="label">Головне меню в павільйоні 5</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/02.webp" alt="James, режисер" loading="lazy"><figcaption class="label">James, режисер</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/03.webp" alt="The Last Scroll: феодальна Японія" loading="lazy"><figcaption class="label">The Last Scroll: феодальна Японія</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/04.webp" alt="Dry Gulch: Дикий Захід" loading="lazy"><figcaption class="label">Dry Gulch: Дикий Захід</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/05.webp" alt="Whiteout: замерзле місто" loading="lazy"><figcaption class="label">Whiteout: замерзле місто</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/06.webp" alt="Побічна сцена, де можна виграти медалі" loading="lazy"><figcaption class="label">Побічна сцена, де можна виграти медалі</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/five-picture-deal/screens/t/01.webp" alt="Головне меню в павільйоні 5" loading="lazy"><figcaption class="label">Головне меню в павільйоні 5</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/t/02.webp" alt="James, режисер" loading="lazy"><figcaption class="label">James, режисер</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/t/03.webp" alt="The Last Scroll: феодальна Японія" loading="lazy"><figcaption class="label">The Last Scroll: феодальна Японія</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/t/04.webp" alt="Dry Gulch: Дикий Захід" loading="lazy"><figcaption class="label">Dry Gulch: Дикий Захід</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/t/05.webp" alt="Whiteout: замерзле місто" loading="lazy"><figcaption class="label">Whiteout: замерзле місто</figcaption></figure><figure><img src="/media/games/five-picture-deal/screens/t/06.webp" alt="Побічна сцена, де можна виграти медалі" loading="lazy"><figcaption class="label">Побічна сцена, де можна виграти медалі</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/five-picture-deal/">Сторінка гри →</a>
                 <a class="btn" href="https://marysue.itch.io/five-picture-deal" target="_blank" rel="noopener">ГРАТИ НА ITCH.IO ↗</a>
               </div>
@@ -238,16 +239,16 @@
         </li>
 
         <!-- Rewind -->
-        <li class="row" id="game-rewind" data-preview="/media/games/rewind/loop.mp4">
+        <li class="row" id="game-rewind" data-preview="/media/games/rewind/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">Rewind</span>
             <span class="row__tags"><i>ГОРОР</i><i>ГОЛОВОЛОМКА</i><i>UNREAL 5.8</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/rewind/screens/01.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/rewind/screens/02.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/rewind/screens/03.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/rewind/screens/04.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/t/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/t/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/t/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/rewind/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -262,7 +263,7 @@
                   <div><dt>ДЖЕМ</dt><dd>RETRO HORROR JAM 2026</dd></div>
                   <div><dt>ШІ</dt><dd>БЕЗ ГЕНЕРАТИВНОГО ШІ</dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/rewind/screens/01.webp" alt="Lineman потрапив на плівку" loading="lazy"><figcaption class="label">Lineman потрапив на плівку</figcaption></figure><figure><img src="/media/games/rewind/screens/02.webp" alt="Східний тунель" loading="lazy"><figcaption class="label">Східний тунель</figcaption></figure><figure><img src="/media/games/rewind/screens/03.webp" alt="Центральна шахта" loading="lazy"><figcaption class="label">Центральна шахта</figcaption></figure><figure><img src="/media/games/rewind/screens/04.webp" alt="Ліфт униз до Junction 4" loading="lazy"><figcaption class="label">Ліфт униз до Junction 4</figcaption></figure><figure><img src="/media/games/rewind/screens/05.webp" alt="Мапа Junction 4" loading="lazy"><figcaption class="label">Мапа Junction 4</figcaption></figure><figure><img src="/media/games/rewind/screens/06.webp" alt="Головне меню" loading="lazy"><figcaption class="label">Головне меню</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/rewind/screens/t/01.webp" alt="Lineman потрапив на плівку" loading="lazy"><figcaption class="label">Lineman потрапив на плівку</figcaption></figure><figure><img src="/media/games/rewind/screens/t/02.webp" alt="Східний тунель" loading="lazy"><figcaption class="label">Східний тунель</figcaption></figure><figure><img src="/media/games/rewind/screens/t/03.webp" alt="Центральна шахта" loading="lazy"><figcaption class="label">Центральна шахта</figcaption></figure><figure><img src="/media/games/rewind/screens/t/04.webp" alt="Ліфт униз до Junction 4" loading="lazy"><figcaption class="label">Ліфт униз до Junction 4</figcaption></figure><figure><img src="/media/games/rewind/screens/t/05.webp" alt="Мапа Junction 4" loading="lazy"><figcaption class="label">Мапа Junction 4</figcaption></figure><figure><img src="/media/games/rewind/screens/t/06.webp" alt="Головне меню" loading="lazy"><figcaption class="label">Головне меню</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/rewind/">Сторінка гри →</a>
                 <a class="btn" href="https://marysue.itch.io/rewind" target="_blank" rel="noopener">ГРАТИ НА ITCH.IO ↗</a>
               </div>
@@ -271,16 +272,16 @@
         </li>
 
         <!-- HYPERDASH -->
-        <li class="row" id="game-hyperdash" data-preview="/media/games/hyperdash/loop.mp4">
+        <li class="row" id="game-hyperdash" data-preview="/media/games/hyperdash/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">HYPERDASH</span>
             <span class="row__tags"><i>МІКРОІГРИ</i><i>ПІКСЕЛЬ-АРТ</i><i>БРАУЗЕР</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/hyperdash/screens/01.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/hyperdash/screens/02.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/hyperdash/screens/03.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/hyperdash/screens/04.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/t/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/t/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/t/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/hyperdash/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -295,7 +296,7 @@
                   <div><dt>ДЖЕМ</dt><dd>SLAPJAM #2 · ТЕМА: ШВИДКІСТЬ</dd></div>
                   <div><dt>КОД</dt><dd><a href="https://github.com/MarySueXLsD/HYPERDASH-web-game" target="_blank" rel="noopener">GITHUB ↗</a></dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/hyperdash/screens/01.webp" alt="Титульний екран" loading="lazy"><figcaption class="label">Титульний екран</figcaption></figure><figure><img src="/media/games/hyperdash/screens/02.webp" alt="Nova з п’ятірки пілотів" loading="lazy"><figcaption class="label">Nova з п’ятірки пілотів</figcaption></figure><figure><img src="/media/games/hyperdash/screens/03.webp" alt="Мікрогра GRAB!" loading="lazy"><figcaption class="label">Мікрогра GRAB!</figcaption></figure><figure><img src="/media/games/hyperdash/screens/04.webp" alt="Стрибки крізь кільця" loading="lazy"><figcaption class="label">Стрибки крізь кільця</figcaption></figure><figure><img src="/media/games/hyperdash/screens/05.webp" alt="Корабель отримує пошкодження" loading="lazy"><figcaption class="label">Корабель отримує пошкодження</figcaption></figure><figure><img src="/media/games/hyperdash/screens/06.webp" alt="Попередження про боса Гіпертраси" loading="lazy"><figcaption class="label">Попередження про боса Гіпертраси</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/hyperdash/screens/t/01.webp" alt="Титульний екран" loading="lazy"><figcaption class="label">Титульний екран</figcaption></figure><figure><img src="/media/games/hyperdash/screens/t/02.webp" alt="Nova з п’ятірки пілотів" loading="lazy"><figcaption class="label">Nova з п’ятірки пілотів</figcaption></figure><figure><img src="/media/games/hyperdash/screens/t/03.webp" alt="Мікрогра GRAB!" loading="lazy"><figcaption class="label">Мікрогра GRAB!</figcaption></figure><figure><img src="/media/games/hyperdash/screens/t/04.webp" alt="Стрибки крізь кільця" loading="lazy"><figcaption class="label">Стрибки крізь кільця</figcaption></figure><figure><img src="/media/games/hyperdash/screens/t/05.webp" alt="Корабель отримує пошкодження" loading="lazy"><figcaption class="label">Корабель отримує пошкодження</figcaption></figure><figure><img src="/media/games/hyperdash/screens/t/06.webp" alt="Попередження про боса Гіпертраси" loading="lazy"><figcaption class="label">Попередження про боса Гіпертраси</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/hyperdash/">Сторінка гри →</a>
                 <a class="btn" href="https://marysue.itch.io/hyperdash" target="_blank" rel="noopener">ГРАТИ В БРАУЗЕРІ ↗</a>
               </div>
@@ -304,16 +305,16 @@
         </li>
 
         <!-- Am I Approved? -->
-        <li class="row" id="game-am-i-approved" data-preview="/media/games/am-i-approved/loop.mp4">
+        <li class="row" id="game-am-i-approved" data-preview="/media/games/am-i-approved/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">Am I Approved?</span>
             <span class="row__tags"><i>СИМУЛЯТОР КЛЕРКА</i><i>ДОКУМЕНТИ</i><i>БРАУЗЕР</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/am-i-approved/screens/01.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/am-i-approved/screens/02.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/am-i-approved/screens/03.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/am-i-approved/screens/04.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/t/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/t/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/t/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/am-i-approved/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -328,7 +329,7 @@
                   <div><dt>ДЖЕМ</dt><dd>THE $20K COOLMATH GAME JAM 2026</dd></div>
                   <div><dt>ОЦІНКА</dt><dd>★ 4.0 НА ITCH.IO</dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/am-i-approved/screens/01.webp" alt="Клієнт біля кредитного віконця" loading="lazy"><figcaption class="label">Клієнт біля кредитного віконця</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/02.webp" alt="Звіряємо посвідчення з паперами" loading="lazy"><figcaption class="label">Звіряємо посвідчення з паперами</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/03.webp" alt="Банківський термінал із зеленим екраном" loading="lazy"><figcaption class="label">Банківський термінал із зеленим екраном</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/04.webp" alt="Схвалено" loading="lazy"><figcaption class="label">Схвалено</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/05.webp" alt="Документ зі штампом FRAUD" loading="lazy"><figcaption class="label">Документ зі штампом FRAUD</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/06.webp" alt="Звіт наприкінці зміни" loading="lazy"><figcaption class="label">Звіт наприкінці зміни</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/am-i-approved/screens/t/01.webp" alt="Клієнт біля кредитного віконця" loading="lazy"><figcaption class="label">Клієнт біля кредитного віконця</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/t/02.webp" alt="Звіряємо посвідчення з паперами" loading="lazy"><figcaption class="label">Звіряємо посвідчення з паперами</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/t/03.webp" alt="Банківський термінал із зеленим екраном" loading="lazy"><figcaption class="label">Банківський термінал із зеленим екраном</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/t/04.webp" alt="Схвалено" loading="lazy"><figcaption class="label">Схвалено</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/t/05.webp" alt="Документ зі штампом FRAUD" loading="lazy"><figcaption class="label">Документ зі штампом FRAUD</figcaption></figure><figure><img src="/media/games/am-i-approved/screens/t/06.webp" alt="Звіт наприкінці зміни" loading="lazy"><figcaption class="label">Звіт наприкінці зміни</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/am-i-approved/">Сторінка гри →</a>
                 <a class="btn" href="https://marysue.itch.io/am-i-approved" target="_blank" rel="noopener">ГРАТИ В БРАУЗЕРІ ↗</a>
               </div>
@@ -337,16 +338,16 @@
         </li>
 
         <!-- The Weight of the Crown -->
-        <li class="row" id="game-weight-of-the-crown" data-preview="/media/games/weight-of-the-crown/loop.mp4">
+        <li class="row" id="game-weight-of-the-crown" data-preview="/media/games/weight-of-the-crown/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">The Weight of the Crown</span>
             <span class="row__tags"><i>ВИБІР</i><i>ВІЗУАЛЬНА НОВЕЛА</i><i>DASLANG</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/weight-of-the-crown/screens/01.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/weight-of-the-crown/screens/02.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/weight-of-the-crown/screens/03.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/weight-of-the-crown/screens/04.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/t/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/t/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/t/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/weight-of-the-crown/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -361,7 +362,7 @@
                   <div><dt>ДЖЕМ</dt><dd>EDENSPARK GAME JAM #2</dd></div>
                   <div><dt>КОД</dt><dd><a href="https://github.com/MarySueXLsD/The-Weight-of-the-Crown-game" target="_blank" rel="noopener">GITHUB ↗</a></dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/weight-of-the-crown/screens/01.webp" alt="Мальована катсцена" loading="lazy"><figcaption class="label">Мальована катсцена</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/02.webp" alt="Тронна зала" loading="lazy"><figcaption class="label">Тронна зала</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/03.webp" alt="Прохач перед троном" loading="lazy"><figcaption class="label">Прохач перед троном</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/04.webp" alt="«Мій володарю, народ голодує»" loading="lazy"><figcaption class="label">«Мій володарю, народ голодує»</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/05.webp" alt="Дія радника: прийняти знать" loading="lazy"><figcaption class="label">Дія радника: прийняти знать</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/06.webp" alt="Одна з кінцівок, коли падає стовп" loading="lazy"><figcaption class="label">Одна з кінцівок, коли падає стовп</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/weight-of-the-crown/screens/t/01.webp" alt="Мальована катсцена" loading="lazy"><figcaption class="label">Мальована катсцена</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/t/02.webp" alt="Тронна зала" loading="lazy"><figcaption class="label">Тронна зала</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/t/03.webp" alt="Прохач перед троном" loading="lazy"><figcaption class="label">Прохач перед троном</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/t/04.webp" alt="«Мій володарю, народ голодує»" loading="lazy"><figcaption class="label">«Мій володарю, народ голодує»</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/t/05.webp" alt="Дія радника: прийняти знать" loading="lazy"><figcaption class="label">Дія радника: прийняти знать</figcaption></figure><figure><img src="/media/games/weight-of-the-crown/screens/t/06.webp" alt="Одна з кінцівок, коли падає стовп" loading="lazy"><figcaption class="label">Одна з кінцівок, коли падає стовп</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/weight-of-the-crown/">Сторінка гри →</a>
                 <a class="btn" href="https://marysue.itch.io/the-weight-of-the-crown" target="_blank" rel="noopener">ДИВИТИСЯ НА ITCH.IO ↗</a>
               </div>
@@ -370,16 +371,16 @@
         </li>
 
         <!-- The Elder's Saga -->
-        <li class="row" id="game-elders-saga" data-preview="/media/games/elders-saga/loop.mp4">
+        <li class="row" id="game-elders-saga" data-preview="/media/games/elders-saga/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">The Elder’s Saga</span>
             <span class="row__tags"><i>ТАКТИКА</i><i>ІЗОМЕТРІЯ</i><i>RUST</i><i class="hot">У РОЗРОБЦІ</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/elders-saga/screens/01.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/elders-saga/screens/02.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/elders-saga/screens/03.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/elders-saga/screens/04.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/t/01.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/t/02.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/t/03.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/elders-saga/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -394,7 +395,7 @@
                   <div><dt>ПЛАТФОРМА</dt><dd>WINDOWS</dd></div>
                   <div><dt>РЕЖИМИ</dt><dd>ПРОЛОГ · АКТ I · НЕСКІНЧЕННА ОБОРОНА</dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/elders-saga/screens/01.webp" alt="Головне меню" loading="lazy"><figcaption class="label">Головне меню</figcaption></figure><figure><img src="/media/games/elders-saga/screens/02.webp" alt="Вибух на ізометричному полі бою" loading="lazy"><figcaption class="label">Вибух на ізометричному полі бою</figcaption></figure><figure><img src="/media/games/elders-saga/screens/03.webp" alt="Хвиля 8 підступає" loading="lazy"><figcaption class="label">Хвиля 8 підступає</figcaption></figure><figure><img src="/media/games/elders-saga/screens/04.webp" alt="Вибираємо, хто піде в бій" loading="lazy"><figcaption class="label">Вибираємо, хто піде в бій</figcaption></figure><figure><img src="/media/games/elders-saga/screens/05.webp" alt="Мапа світу" loading="lazy"><figcaption class="label">Мапа світу</figcaption></figure><figure><img src="/media/games/elders-saga/screens/06.webp" alt="Мальована сюжетна сцена" loading="lazy"><figcaption class="label">Мальована сюжетна сцена</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/elders-saga/screens/t/01.webp" alt="Головне меню" loading="lazy"><figcaption class="label">Головне меню</figcaption></figure><figure><img src="/media/games/elders-saga/screens/t/02.webp" alt="Вибух на ізометричному полі бою" loading="lazy"><figcaption class="label">Вибух на ізометричному полі бою</figcaption></figure><figure><img src="/media/games/elders-saga/screens/t/03.webp" alt="Хвиля 8 підступає" loading="lazy"><figcaption class="label">Хвиля 8 підступає</figcaption></figure><figure><img src="/media/games/elders-saga/screens/t/04.webp" alt="Вибираємо, хто піде в бій" loading="lazy"><figcaption class="label">Вибираємо, хто піде в бій</figcaption></figure><figure><img src="/media/games/elders-saga/screens/t/05.webp" alt="Мапа світу" loading="lazy"><figcaption class="label">Мапа світу</figcaption></figure><figure><img src="/media/games/elders-saga/screens/t/06.webp" alt="Мальована сюжетна сцена" loading="lazy"><figcaption class="label">Мальована сюжетна сцена</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/elders-saga/">Сторінка гри →</a>
                 <span class="btn btn--ghost">НЕЗАБАРОМ</span>
               </div>
@@ -403,16 +404,16 @@
         </li>
 
         <!-- Kill'em All.io -->
-        <li class="row" id="game-kill-em-all" data-preview="/media/games/kill-em-all/loop.mp4">
+        <li class="row" id="game-kill-em-all" data-preview="/media/games/kill-em-all/hover.mp4">
           <button class="row__head wrap" type="button" aria-expanded="false">
             <span class="row__name">Kill’em All.io</span>
             <span class="row__tags"><i>ВИЖИВАННЯ ПРОТИ ОРД</i><i>СЛЕШЕР</i><i>DASLANG</i><i class="hot">ДЕМО V0.5</i></span>
             <span class="row__toggle label">( + )</span>
             <span class="row__strip">
-              <img src="/media/games/kill-em-all/preview_woods.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/kill-em-all/preview_swamp.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/kill-em-all/preview_frost.webp" alt="" loading="lazy" decoding="async">
-              <img src="/media/games/kill-em-all/preview_citadel.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/t/preview_woods.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/t/preview_swamp.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/t/preview_frost.webp" alt="" loading="lazy" decoding="async">
+              <img src="/media/games/kill-em-all/t/preview_citadel.webp" alt="" loading="lazy" decoding="async">
             </span>
           </button>
           <div class="row__body">
@@ -427,7 +428,7 @@
                   <div><dt>БІОМИ</dt><dd>5</dd></div>
                   <div><dt>КОД</dt><dd><a href="https://github.com/MarySueXLsD/Kill-em-All.io" target="_blank" rel="noopener">GITHUB ↗</a></dd></div>
                 </dl>
-                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/kill-em-all/preview_woods.webp" alt="Біом лісу" loading="lazy"><figcaption class="label">Біом лісу</figcaption></figure><figure><img src="/media/games/kill-em-all/preview_swamp.webp" alt="Біом болота" loading="lazy"><figcaption class="label">Біом болота</figcaption></figure><figure><img src="/media/games/kill-em-all/preview_frost.webp" alt="Біом морозу" loading="lazy"><figcaption class="label">Біом морозу</figcaption></figure><figure><img src="/media/games/kill-em-all/preview_citadel.webp" alt="Біом цитаделі" loading="lazy"><figcaption class="label">Біом цитаделі</figcaption></figure><figure><img src="/media/games/kill-em-all/preview_hell.webp" alt="Біом пекла" loading="lazy"><figcaption class="label">Біом пекла</figcaption></figure><figure><img src="/media/games/kill-em-all/barbarians_crossing.webp" alt="Варвари на марші" loading="lazy"><figcaption class="label">Варвари на марші</figcaption></figure></div></div>
+                <div class="row__shots row__shots--side"><span class="label row__shots-h">[ СКРИНШОТИ ]</span><div class="row__shots-grid"><figure><img src="/media/games/kill-em-all/t/preview_woods.webp" alt="Біом лісу" loading="lazy"><figcaption class="label">Біом лісу</figcaption></figure><figure><img src="/media/games/kill-em-all/t/preview_swamp.webp" alt="Біом болота" loading="lazy"><figcaption class="label">Біом болота</figcaption></figure><figure><img src="/media/games/kill-em-all/t/preview_frost.webp" alt="Біом морозу" loading="lazy"><figcaption class="label">Біом морозу</figcaption></figure><figure><img src="/media/games/kill-em-all/t/preview_citadel.webp" alt="Біом цитаделі" loading="lazy"><figcaption class="label">Біом цитаделі</figcaption></figure><figure><img src="/media/games/kill-em-all/t/preview_hell.webp" alt="Біом пекла" loading="lazy"><figcaption class="label">Біом пекла</figcaption></figure><figure><img src="/media/games/kill-em-all/t/barbarians_crossing.webp" alt="Варвари на марші" loading="lazy"><figcaption class="label">Варвари на марші</figcaption></figure></div></div>
                 <a class="btn btn--ghost row__page" href="/uk/games/kill-em-all/">Сторінка гри →</a>
                 <a class="btn" href="https://github.com/MarySueXLsD/Kill-em-All.io" target="_blank" rel="noopener">ЗАВАНТАЖИТИ ДЕМО З GITHUB ↗</a>
               </div>
@@ -470,7 +471,7 @@
           <div class="make__chips label"><span>[ ІГРИ ↗ ]</span><span>[ КОД ↗ ]</span><span>[ ІНСТРУМЕНТИ ↗ ]</span></div>
           <p class="make__copy" data-reveal>Ми придумуємо правила, пишемо код, малюємо, що вміємо, і самі монтуємо трейлери. Якщо потрібного рушія чи інструмента немає, ми його пишемо.</p>
           <a class="corner__card make__call" href="https://marysue.itch.io/" target="_blank" rel="noopener">
-            <img class="corner__thumb" src="/media/games/am-i-approved/screens/04.webp" alt="" loading="lazy" decoding="async">
+            <img class="corner__thumb" src="/media/games/am-i-approved/screens/t/04.webp" alt="" loading="lazy" decoding="async">
             <span class="label">КОРОТКО: МИ РОБИМО ІГРИ. ЗІГРАЙТЕ В ОДНУ ↗</span>
           </a>
         </div>
@@ -521,37 +522,37 @@
       </div>
       <div class="cards">
         <a class="card" href="/uk/tools/marys-game-engine/">
-          <img src="/media/tools/marys-game-engine/01.webp" alt="" loading="lazy" decoding="async">
+          <img src="/media/tools/marys-game-engine/m/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>C# · MONOGAME</span><span>★ 12</span></span>
           <strong>MaryS Game Engine</strong>
           <span class="card__text">Модульний 2D-рушій для покрокових ігор з редактором, де все перетягується мишею, і ШІ-помічником.</span>
         </a>
         <a class="card" href="/uk/tools/sensepad/">
-          <img src="/media/tools/sensepad/01.webp" alt="" loading="lazy" decoding="async">
+          <img src="/media/tools/sensepad/m/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>RUST</span><span>★ 5</span></span>
           <strong>SensePad</strong>
           <span class="card__text">Перетворює контролер DualSense на драм-машину: пади, лупер і DJ-ефекти.</span>
         </a>
         <a class="card" href="/uk/tools/silent-hill-2-coop-mod/">
-          <img src="/media/tools/silent-hill-2-coop-mod/01.webp" alt="" loading="lazy" decoding="async">
+          <img src="/media/tools/silent-hill-2-coop-mod/m/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>LUA · МОД</span><span>★ 5</span></span>
           <strong>Silent Hill 2 Co-op Mod</strong>
           <span class="card__text">Експериментальний кооперативний мод на двох гравців і лаунчер для Silent Hill 2 (2024). Неофіційний фанатський проєкт.</span>
         </a>
         <a class="card" href="/uk/tools/maris-local-ai/">
-          <img src="/media/tools/maris-local-ai/01.webp" alt="" loading="lazy" decoding="async">
+          <img src="/media/tools/maris-local-ai/m/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>TYPESCRIPT</span><span>★ 4</span></span>
           <strong>Maris Local AI</strong>
           <span class="card__text">Приватний ШІ-помічник, який повністю працює на вашому ПК: чат, агент для програмування, пам’ять і локальна генерація зображень і відео.</span>
         </a>
         <a class="card" href="/uk/tools/travelling-kingdom/">
-          <img src="/media/tools/travelling-kingdom/01.webp" alt="" loading="lazy" decoding="async">
+          <img src="/media/tools/travelling-kingdom/m/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>JAVASCRIPT</span><span>★ 4</span></span>
           <strong>Travelling Kingdom</strong>
           <span class="card__text">Маленька подорож у бічній панелі VS Code і Cursor. Ідіть дорогою й збирайте супутників, поки працюєте.</span>
         </a>
         <a class="card" href="/uk/tools/brackets/">
-          <img src="/media/tools/brackets/01.webp" alt="" loading="lazy" decoding="async">
+          <img src="/media/tools/brackets/m/01.webp" alt="" loading="lazy" decoding="async">
           <span class="card__meta label"><span>TYPESCRIPT</span><span>НОВИНКА</span></span>
           <strong>Brackets</strong>
           <span class="card__text">Бот для чату Twitch, який відповідає вашим глядачам у вашій манері, поки ви граєте.</span>
@@ -645,6 +646,6 @@
 
   <script>window.LT_I18N={"[ TAP A GAME FOR ITS TRAILER ]": "[ ТОРКНІТЬСЯ ГРИ, ЩОБ ПОБАЧИТИ ТРЕЙЛЕР ]", "Tell us how to reply: an email or a Telegram @username.": "Напишіть, куди відповісти: email або @username у Telegram.", "Write a little more: at least 5 characters.": "Напишіть трохи більше: щонайменше 5 символів.", "Sending…": "Надсилаємо…", "Sent. Thank you! MarySue will get back to you.": "Надіслано. Дякуємо! MarySue вам відповість.", "Something went wrong. Please try again.": "Щось пішло не так. Спробуйте ще раз.", "Could not reach the server. Check your connection and try again.": "Не вдалося зв’язатися із сервером. Перевірте з’єднання й спробуйте ще раз.", "Your message is copied.": "Ваше повідомлення скопійовано.", "Open Telegram": "Відкрийте Telegram", "and paste it to @marysue.": "і вставте його в чат з @marysue."}</script>
   <script src="/js/what-data.uk.js"></script>
-  <script src="/js/main.js?v=12"></script>
+  <script src="/js/main.js?v=15"></script>
 </body>
 </html>
